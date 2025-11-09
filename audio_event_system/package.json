@@ -1,0 +1,32 @@
+{
+  "name": "cryo-audio-event-system",
+  "version": "0.1.0",
+  "description": "Audio event detection, infant cry classification and logger (Node.js + TensorFlow.js)",
+  "main": "run.js",
+  "scripts": {
+    "start": "node run.js",
+    "train": "node train_cnn.js",
+    "smoke": "node tests/test_smoke_imports.js"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "commander": "^11.0.0",
+    "csv-parse": "^5.4.0",
+    "glob": "^10.3.10",
+    "naudiodon": "^2.3.6",
+    "rimraf": "^5.0.5",
+    "wav-decoder": "^1.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "audio",
+    "detection",
+    "classification",
+    "tensorflow",
+    "cry"
+  ],
+  "author": "",
+  "license": "MIT"
+}

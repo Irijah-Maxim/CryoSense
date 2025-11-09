@@ -1,0 +1,56 @@
+const fs = require('fs');
+const path = require('path');
+const { program } = require('commander');
+
+// Define our categories
+const VALID_CATEGORIES = new Set([
+  'hunger',
+  'burping',
+  'belly_pain',
+  'discomfort',
+  'tiredness'
+]);
+
+program.requiredOption('program
+  .option('--dataset <dir>', 'Kaggle dataset directory containing category subdirectories')
+  .option('--out <file>', 'output manifest file', 'manifest.csv')
+  .option('--split <ratio>', 'train/test split ratio', '0.8')
+  .parse(process.argv);
+
+const opts = program.opts();
+
+if (!opts.dataset) {
+  console.error('Please specify --dataset directory containing the Kaggle baby crying dataset');
+  process.exit(1);
+}
+
+const trainTestSplit = parseFloat(opts.split);');
+program.requiredOption('--out <file>');
+program.parse(process.argv);
+
+const opts = program.opts();
+
+function buildManifest(inputDir, outPath) {
+  const out = fs.createWriteStream(outPath, { encoding: 'utf8' });
+  function walk(dir) {
+    const items = fs.readdirSync(dir);
+    for (const it of items) {
+      const fp = path.join(dir, it);
+      const st = fs.statSync(fp);
+      if (st.isDirectory()) walk(fp); else {
+        if (/\.(wav|flac|mp3)$/i.test(it)) {
+          const rel = path.relative(inputDir, fp);
+          // label is first folder
+          const parts = rel.split(path.sep);
+          const label = parts.length > 1 ? parts[0] : path.basename(path.dirname(fp));
+          out.write(`${fp},${label}\n`);
+        }
+      }
+    }
+  }
+  walk(inputDir);
+  out.end();
+  console.log('Wrote manifest to', outPath);
+}
+
+buildManifest(opts.inputDir, opts.out);
